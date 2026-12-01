@@ -450,3 +450,14 @@ nav>.in{display:flex;align-items:center;justify-content:space-between;gap:16px;p
 .legal-links{display:flex;flex-wrap:wrap;gap:10px 24px}
 .legal-links a{color:var(--grey2);font-size:15px;text-decoration:underline;text-underline-offset:3px}
 .legal-links a:hover{color:var(--white)}
+
+/* email box (replaces the contact form) */
+.mailbox{display:grid;gap:14px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px}
+.mailbox .k{margin:0}
+.mail-big{font:900 clamp(24px,3vw,36px)/1.1 var(--wide);font-stretch:112%;color:var(--white);text-decoration:none;overflow-wrap:anywhere}
+.mail-big:hover{color:var(--lime)}
+.mail-intro{color:var(--grey2)}
+.mail-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.mail-note{color:var(--grey);font-size:15px}
+.mail-note a{color:var(--white)}
+@media (max-width:480px){.mailbox{padding:22px}.mail-btns .btn{flex:1 1 auto}.mail-big{font-size:21px;font-stretch:100%;white-space:nowrap}}

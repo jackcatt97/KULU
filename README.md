@@ -23,6 +23,8 @@ To preview it locally, run a static server in this folder and open http://localh
 python3 -m http.server 8080
 ```
 
+> **Contact form removed (December 2026).** The homepage and /ownerkulu now show an "Email us" box with buttons that open the visitor's email app, addressed to info@kulugroup.co.za with a subject line already filled in. Formspree is no longer used. A self-hosted form sender (a Vercel function that emails info@ through your own mailbox) is saved on the `contact-form-sender` branch if you want a form again; it needs SMTP settings added in Vercel.
+
 ## Change the contact details or the Formspree form
 
 Both are at the top of `js/main.js`:

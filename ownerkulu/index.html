@@ -48,7 +48,7 @@
       <a href="#sizes">Sizes</a>
       <a href="#ways">Two ways</a>
       <a href="#platform">Platform</a>
-      <a class="pill" href="#hello" data-pick="t-partner"><span class="lg">Book a site visit</span><span class="sm">Site visit</span></a>
+      <a class="pill" href="#hello"><span class="lg">Book a site visit</span><span class="sm">Site visit</span></a>
       <img class="africa" src="/assets/logos/africa-white.svg" alt="Proudly African" width="93" height="100">
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav"><span class="vh">Menu</span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M3 7H21"/><path class="l2" d="M3 17H21"/></svg></button>
     </div>
@@ -70,13 +70,13 @@
       <p class="note-sa"><img src="/assets/logos/africa-white.svg" alt="" width="93" height="100">Proudly South African. First stores open in early 2027.</p>
     </div>
     <div class="paths">
-      <a class="path" href="#hello" data-pick="t-partner">
+      <a class="path" href="#hello">
         <span class="pk">01 · For site owners</span>
         <b>Bring KULU to your site</b>
         <span>You provide the bays. KULU funds, builds, staffs, insures and runs the store.</span>
         <em>Book a site visit →</em>
       </a>
-      <a class="path dark" href="#hello" data-pick="t-news">
+      <a class="path dark" href="#hello">
         <img class="kf" src="/assets/logos/kulu-franchise-badge.svg" alt="" width="100" height="100">
         <span class="pk">02 · Franchise · <strong>Launching soon</strong></span>
         <b>Own a KULU</b>
@@ -234,7 +234,7 @@
         <div class="way-h"><span class="big-n">01</span><div><p class="wk">Landlord model</p><h3>KULU covers every cost</h3></div></div>
         <p>The centre provides the bays. KULU funds, builds, staffs, insures and runs the store, and the centre benefits through a structured turnover model.</p>
         <ul class="ticks"><li>No capital outlay for the centre</li><li>Store size and bolt-ons chosen to suit the site</li><li>Finishes to match the centre</li><li>Operated by KULU from day one</li></ul>
-        <a class="btn" href="#hello" data-pick="t-partner">Book a site visit</a>
+        <a class="btn" href="#hello">Book a site visit</a>
       </article>
       <article class="way dark">
         <img class="kf way-kf" src="/assets/logos/kulu-franchise-badge.svg" alt="KULU Franchise" width="100" height="100">
@@ -246,7 +246,7 @@
           <li><b>3 · One clear quote</b><span>Bolt-ons can be added after opening as the site proves itself.</span></li>
           <li><b>Systems included</b><span>KULU DASH, KULU LIVE and every operating system come integrated from day one.</span></li>
         </ol>
-        <a class="btn lime" href="#hello" data-pick="t-news">Register your interest</a>
+        <a class="btn lime" href="#hello">Register your interest</a>
       </article>
     </div>
   </div>
@@ -307,19 +307,13 @@
         <div class="line"><span>General</span><strong><a id="c-email" data-config="EMAIL" href="mailto:info@kulugroup.co.za">info@kulugroup.co.za</a></strong><button type="button" data-copy="c-email" aria-label="Copy email address">Copy</button></div>
       </div>
     </div>
-    <form class="form" id="f" method="POST" novalidate>
-      <div class="seg" role="radiogroup" aria-label="What are you interested in">
-        <input type="radio" name="enquiry_type" id="t-partner" value="Bring KULU to my site" checked><label for="t-partner">Bring KULU to my site</label>
-        <input type="radio" name="enquiry_type" id="t-news" value="Own a KULU franchise"><label for="t-news">Own a KULU franchise</label>
+    <div class="mailbox">
+        <p class="k">Email us</p>
+        <a class="mail-big" href="mailto:info@kulugroup.co.za">info@kulugroup.co.za</a>
+        <p class="mail-intro">Tell us about your site or your plans to own a KULU, and we’ll get back to you to book a visit.</p>
+        <div class="mail-btns"><a class="btn" href="mailto:info@kulugroup.co.za?subject=Bring%20KULU%20to%20my%20site&body=Name%3A%0APhone%3A%0ASite%20or%20business%20name%3A%0AWhere%20is%20it%2C%20and%20roughly%20how%20many%20bays%20could%20you%20offer%3F%0A%0A">Email about a site</a><a class="btn lime" href="mailto:info@kulugroup.co.za?subject=Own%20a%20KULU%20franchise&body=Name%3A%0APhone%3A%0AArea%20you%E2%80%99re%20interested%20in%3A%0A%0A">Email about a franchise</a></div>
+        <p class="mail-note">Prefer WhatsApp? Message us on <a data-config="WHATSAPP" href="https://wa.me/27632817102">+27 63 281 7102</a>.</p>
       </div>
-      <div class="row2"><label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label><label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label></div>
-      <label for="f-site" id="site-wrap">Site or business name<input id="f-site" name="site" autocomplete="organization"></label>
-      <label for="f-phone"><span>Phone <span class="opt">(optional)</span></span><input id="f-phone" name="phone" type="tel" autocomplete="tel"></label>
-      <label for="f-msg"><span>Message <span class="opt">(optional)</span></span><textarea id="f-msg" name="message" placeholder="Where is the site, and roughly how many bays could you offer?"></textarea></label>
-      <input class="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
-      <button class="btn" type="submit">Send</button>
-      <div aria-live="polite"><p class="msg" id="f-ok" hidden>Thanks. We’ll be in touch soon. Shap shap.</p><p class="msg err" id="f-err" hidden>Sorry, that didn’t send. Please try again, or email us at <a data-config="PARTNER_EMAIL" href="mailto:taylor@kulugroup.co.za">taylor@kulugroup.co.za</a>.</p></div>
-    </form>
   </div>
 </section>
 
