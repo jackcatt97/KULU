@@ -36,14 +36,13 @@ const CONFIG = {
   PARTNER_EMAIL: "taylor@kulugroup.co.za",
   APP_STORE_URL: "",
   PLAY_STORE_URL: "",
-  OPENS: "08:00",
-  CLOSES: "18:00",
+  HOURS: { Monday: ["07:00", "17:00"], … Saturday: ["07:00", "14:00"], Sunday: null },
   OPENING_AT: "2027-01-11T09:00:00+02:00"
 };
 ```
 
 - **APP_STORE_URL / PLAY_STORE_URL**: paste the store links when the app is live. The App Store and Google Play buttons, and the QR code (which points to `kulugroup.co.za/app`), start sending people to the stores straight away. While both are empty, the whole site is in "app coming soon" mode: the QR codes are faded with a "Coming soon" badge, the booking buttons say "App coming soon" and don't click through, and the top button says "Get launch news". Add either link and it all switches to "Book in the app" and "Scan to get the app" by itself.
-- **OPENS / CLOSES**: drive the "Open now" badge on the homepage (South African time, every day).
+- **HOURS**: KULU @FitLife opening hours, one line per day (`null` = closed). They drive the "Open now / Closed now · opens …" badge. The hours shown in the "Find us" card and pop-up are written in `index.html`, so change them there too.
 - **OPENING_AT**: when KULU @FitLife opens (`"2027-01-11T09:00:00+02:00"`, Cape Town time). Until then the homepage shows a live countdown; at that moment it switches to the "Open now" badge by itself.
 
 - **FORMSPREE_ID** is the last part of your form's endpoint. If Formspree shows `https://formspree.io/f/abcdwxyz`, the ID is `abcdwxyz`.

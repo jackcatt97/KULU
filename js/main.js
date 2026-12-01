@@ -16,9 +16,17 @@ const CONFIG = {
   APP_STORE_URL: "",
   PLAY_STORE_URL: "",
 
-  // Opening hours used for the "Open now" badge (24-hour, South African time)
-  OPENS: "08:00",
-  CLOSES: "18:00",
+  // KULU @FitLife opening hours for the "Open now" badge (24-hour, Cape Town time).
+  // One entry per day; null means closed.
+  HOURS: {
+    Monday: ["07:00", "17:00"],
+    Tuesday: ["07:00", "17:00"],
+    Wednesday: ["07:00", "17:00"],
+    Thursday: ["07:00", "17:00"],
+    Friday: ["07:00", "17:00"],
+    Saturday: ["07:00", "14:00"],
+    Sunday: null
+  },
 
   // When the site opens, in Cape Town time (+02:00). Until then the homepage shows a
   // countdown and the site card says "Opening 11 January"; afterwards, "Open now" / "Closed now"
@@ -70,7 +78,7 @@ if (document.body.hasAttribute("data-app-redirect")) {
   else document.body.classList.add("show-stores");
 }
 
-// Opening countdown, then the "Open now" badge (CONFIG.OPENING_AT, OPENS and CLOSES)
+// Opening countdown, then the "Open now" badge (CONFIG.OPENING_AT and HOURS)
 var openingAt = CONFIG.OPENING_AT ? new Date(CONFIG.OPENING_AT) : null;
 var countdown = document.querySelector("[data-countdown]");
 function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -105,12 +113,21 @@ function renderBadge(el, notYet) {
     text.innerHTML = "<b>Opening " + new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", timeZone: "Africa/Johannesburg" }).format(openingAt) + "</b>" + suffix;
     return;
   }
-  var parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Johannesburg", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
-  var now = parts.replace(":", ""), open = CONFIG.OPENS.replace(":", ""), close = CONFIG.CLOSES.replace(":", "");
-  var isOpen = now >= open && now < close;
+  var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Johannesburg", weekday: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  var bits = {}; fmt.formatToParts(new Date()).forEach(function (x) { bits[x.type] = x.value; });
+  var today = days.indexOf(bits.weekday), now = bits.hour + ":" + bits.minute, hrs = CONFIG.HOURS[days[today]];
+  var isOpen = !!hrs && now >= hrs[0] && now < hrs[1];
   el.classList.toggle("open", isOpen);
-  text.innerHTML = (isOpen ? "<b>Open now</b> · until " + CONFIG.CLOSES : "Closed now · opens " + CONFIG.OPENS) +
-    suffix;
+  if (isOpen) { text.innerHTML = "<b>Open now</b> · until " + hrs[1] + suffix; return; }
+  // closed: find the next opening time
+  var next = "";
+  if (hrs && now < hrs[0]) next = hrs[0];
+  else for (var i = 1; i <= 7; i++) {
+    var d = days[(today + i) % 7], h = CONFIG.HOURS[d];
+    if (h) { next = (i === 1 ? "tomorrow" : d) + " " + h[0]; break; }
+  }
+  text.innerHTML = "Closed now" + (next ? " · opens " + next : "") + suffix;
 }
 
 // Pop-up panels (e.g. "More about this KULU"). data-dialog-focus jumps to a part of the panel
