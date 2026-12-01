@@ -1,0 +1,9 @@
+{
+  "name": "kulu-website",
+  "private": true,
+  "description": "Static site; the only dependency is for the contact form sender in api/contact.js",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "nodemailer": "10.5.0"
+  }
+}

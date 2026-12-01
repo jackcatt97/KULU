@@ -2,7 +2,11 @@
    KULU site settings. Edit these, commit and push: Vercel redeploys.
    ------------------------------------------------------------------ */
 
-// Formspree form ID: the last part of your form's endpoint, https://formspree.io/f/<ID>
+// The contact form posts here; api/contact.js emails it to info@kulugroup.co.za.
+const CONTACT_ENDPOINT = "/api/contact";
+
+// Fallback only: used while the email settings aren't set up in Vercel yet.
+// Once the form is emailing info@ directly, set this to "" to stop using Formspree.
 const FORMSPREE_ID = "xkjjvzyz";
 
 // Contact details shown in the "Say hello" section and in the form's error message
@@ -191,10 +195,17 @@ document.querySelectorAll("[data-pick]").forEach(function (a) {
 });
 sync();
 
-// Form: send to Formspree
+// Form: send to our own /api/contact, which emails info@kulugroup.co.za (see api/contact.js).
+// Until the email settings are added in Vercel it answers "not_configured" and the
+// form falls back to Formspree, so no enquiry is lost in the meantime.
 var ok = document.getElementById("f-ok"), err = document.getElementById("f-err"),
     sendBtn = form.querySelector('button[type="submit"]');
-form.action = "https://formspree.io/f/" + FORMSPREE_ID;
+
+function sendViaFormspree(data) {
+  data.append("_subject", "KULU website: " + data.get("enquiry_type"));
+  return fetch("https://formspree.io/f/" + FORMSPREE_ID, { method: "POST", body: data, headers: { Accept: "application/json" } })
+    .then(function (res) { if (!res.ok) throw new Error("Formspree responded " + res.status); });
+}
 
 form.addEventListener("submit", function (e) {
   e.preventDefault();
@@ -204,17 +215,21 @@ form.addEventListener("submit", function (e) {
 
   var data = new FormData(form);
   if (!tp.checked) data.delete("site");
-  data.append("_subject", "KULU website: " + data.get("enquiry_type"));
+  var payload = {};
+  data.forEach(function (v, k) { payload[k] = v; });
 
   ok.hidden = true; err.hidden = true;
   sendBtn.disabled = true; sendBtn.textContent = "Sending…";
 
-  fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+  fetch(CONTACT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
     .then(function (res) {
-      if (!res.ok) throw new Error("Formspree responded " + res.status);
-      form.reset(); sync();
-      ok.hidden = false;
+      if (res.ok) return;
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        if (res.status === 503 && j.error === "not_configured" && FORMSPREE_ID) return sendViaFormspree(data);
+        throw new Error("Contact form responded " + res.status);
+      });
     })
+    .then(function () { form.reset(); sync(); ok.hidden = false; })
     .catch(function () { err.hidden = false; })
     .finally(function () { sendBtn.disabled = false; sendBtn.textContent = "Send"; });
 });
