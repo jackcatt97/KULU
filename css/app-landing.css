@@ -445,3 +445,8 @@ nav>.in{display:flex;align-items:center;justify-content:space-between;gap:16px;p
 @media (max-width:900px){.hero-phones{--z:.8;max-width:500px}}
 @media (max-width:480px){.hero-phones{--z:.66}}
 @media (max-width:380px){.hero-phones{--z:.6}}
+
+/* footer legal links (all pages) */
+.legal-links{display:flex;flex-wrap:wrap;gap:10px 24px}
+.legal-links a{color:var(--grey2);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.legal-links a:hover{color:var(--white)}
