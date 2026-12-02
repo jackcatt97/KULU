@@ -23,6 +23,12 @@ To preview it locally, run a static server in this folder and open http://localh
 python3 -m http.server 8080
 ```
 
+> **Online booking (December 2026).** The site pushes "Book a wash" to the KULU web app, not a download. Set these at the top of `js/main.js`:
+> - `BOOKING_URL`: the web app's address. While it's empty, the site stays in "Booking opens in January" mode.
+> - `BOOKING_OPENS`: when the buttons switch on (Cape Town time). Before then they say "Booking opens in January".
+>
+> Once both are set and the date has passed, every Book button links to the web app, the QR codes on the site sharpen up, and **kulugroup.co.za/book** forwards straight to the web app. Use kulugroup.co.za/book in anything printed, so the code never has to change. Prices are not shown on the website; customers see them when they book.
+
 > **Contact form removed (December 2026).** The homepage and /ownerkulu now show an "Email us" box with buttons that open the visitor's email app, addressed to info@kulugroup.co.za with a subject line already filled in. Formspree is no longer used. A self-hosted form sender (a Vercel function that emails info@ through your own mailbox) is saved on the `contact-form-sender` branch if you want a form again; it needs SMTP settings added in Vercel.
 
 ## Change the contact details or the Formspree form

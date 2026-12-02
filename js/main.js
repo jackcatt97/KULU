@@ -11,6 +11,12 @@ const CONFIG = {
   WHATSAPP: "+27 63 281 7102",
   PARTNER_EMAIL: "taylor@kulugroup.co.za",
 
+  // Online booking (the KULU web app). The website's "Book a wash" buttons and the
+  // kulugroup.co.za/book link (used by the QR codes) go here once BOOKING_OPENS has passed.
+  // Until then, and while BOOKING_URL is empty, they say "Booking opens in January".
+  BOOKING_URL: "",
+  BOOKING_OPENS: "2027-01-01T00:00:00+02:00",
+
   // App store links. Leave empty until the app is live: the buttons and the
   // QR code (kulugroup.co.za/app) then show a "coming soon" page instead.
   APP_STORE_URL: "",
@@ -48,6 +54,19 @@ document.querySelectorAll("[data-config]").forEach(function (a) {
 });
 var yr = document.getElementById("yr");
 if (yr) yr.textContent = new Date().getFullYear();
+
+// Online booking: switch every "Book" button, QR and label to live once booking opens
+var bookingLive = !!CONFIG.BOOKING_URL && Date.now() >= new Date(CONFIG.BOOKING_OPENS).getTime();
+if (bookingLive) {
+  document.querySelectorAll("[data-book-text]").forEach(function (el) { el.textContent = el.dataset.bookText; });
+  document.querySelectorAll("[data-book]").forEach(function (a) {
+    a.href = CONFIG.BOOKING_URL; a.classList.remove("soon"); a.removeAttribute("aria-disabled");
+  });
+  document.querySelectorAll("[data-book-qr]").forEach(function (q) { q.classList.remove("soon"); });
+  document.querySelectorAll("[data-book-hide]").forEach(function (el) { el.hidden = true; });
+}
+// kulugroup.co.za/book: forward to the web app once booking is open
+if (document.body.hasAttribute("data-book-redirect") && bookingLive) location.replace(CONFIG.BOOKING_URL);
 
 // App store buttons: real store links once CONFIG has them, otherwise "Coming soon" and not clickable
 document.querySelectorAll("[data-store]").forEach(function (a) {
