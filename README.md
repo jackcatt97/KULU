@@ -24,8 +24,8 @@ python3 -m http.server 8080
 ```
 
 > **Online booking (December 2026).** The site pushes "Book a wash" to the KULU web app, not a download. Set these at the top of `js/main.js`:
-> - `BOOKING_URL`: the web app's address. While it's empty, the site stays in "Booking opens in January" mode.
-> - `BOOKING_OPENS`: when the buttons switch on (Cape Town time). Before then they say "Booking opens in January".
+> - `BOOKING_URL`: the web app's address. While it's empty, the site stays in "Booking opens 11 January" mode.
+> - `BOOKING_OPENS`: when the buttons switch on (Cape Town time). Before then they say "Booking opens 11 January".
 >
 > Once both are set and the date has passed, every Book button links to the web app, the QR codes on the site sharpen up, and **kulugroup.co.za/book** forwards straight to the web app. Use kulugroup.co.za/book in anything printed, so the code never has to change. Prices are not shown on the website; customers see them when they book.
 

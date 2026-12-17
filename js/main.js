@@ -13,9 +13,9 @@ const CONFIG = {
 
   // Online booking (the KULU web app). The website's "Book a wash" buttons and the
   // kulugroup.co.za/book link (used by the QR codes) go here once BOOKING_OPENS has passed.
-  // Until then, and while BOOKING_URL is empty, they say "Booking opens in January".
+  // Until then, and while BOOKING_URL is empty, they say "Booking opens 11 January".
   BOOKING_URL: "",
-  BOOKING_OPENS: "2027-01-01T00:00:00+02:00",
+  BOOKING_OPENS: "2027-01-11T00:00:00+02:00",
 
   // App store links. Leave empty until the app is live: the buttons and the
   // QR code (kulugroup.co.za/app) then show a "coming soon" page instead.
