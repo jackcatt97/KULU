@@ -163,6 +163,19 @@ document.querySelectorAll("dialog").forEach(function (d) {
   d.addEventListener("click", function (e) { if (e.target === d || e.target.closest("[data-dialog-close]")) d.close(); });
 });
 
+// Hero headline: rotate the second word (train, gym, shop) every 2 seconds
+document.querySelectorAll("[data-rotate]").forEach(function (box) {
+  var words = [].slice.call(box.children), i = 0;
+  if (words.length < 2) return;
+  setInterval(function () {
+    if (document.hidden) return;
+    var cur = words[i]; i = (i + 1) % words.length; var next = words[i];
+    cur.classList.remove("on"); cur.classList.add("out");
+    next.classList.remove("out"); next.classList.add("on");
+    setTimeout(function () { cur.classList.remove("out"); }, 600);
+  }, 2000);
+});
+
 // Copy buttons
 document.querySelectorAll("[data-copy]").forEach(function (b) {
   b.addEventListener("click", function () {
