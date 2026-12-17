@@ -172,7 +172,8 @@ document.querySelectorAll("[data-rotate]").forEach(function (box) {
     var cur = words[i]; i = (i + 1) % words.length; var next = words[i];
     cur.classList.remove("on"); cur.classList.add("out");
     next.classList.remove("out"); next.classList.add("on");
-    setTimeout(function () { cur.classList.remove("out"); }, 600);
+    // once it has rolled away, send it back underneath without animating
+    setTimeout(function () { cur.classList.add("reset"); cur.classList.remove("out"); void cur.offsetWidth; cur.classList.remove("reset"); }, 950);
   }, 2000);
 });
 
