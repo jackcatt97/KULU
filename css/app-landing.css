@@ -479,13 +479,12 @@ nav>.in{display:flex;align-items:center;justify-content:space-between;gap:16px;p
 
 /* hero headline: We wash. / You <rotating word> / Shap shap. */
 .rot-h1 .ln{display:block;white-space:nowrap}
-.rot{display:inline-grid;vertical-align:top;overflow:hidden;padding-bottom:.22em;margin-bottom:-.22em}
-.rw{grid-area:1/1;transform:translateY(105%);opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
-.rw.on{transform:none;opacity:1}
-.rw.out{transform:translateY(-105%);opacity:0}
+.rot{display:inline-grid;vertical-align:top}
+.rw{grid-area:1/1;opacity:0;transition:opacity .5s ease-in-out}
+.rw.on{opacity:1;transition-delay:.45s}
+.rw.out{opacity:0}
 .rot .rw{color:var(--white)}
-.rw{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.06em;text-underline-offset:.1em;text-decoration-skip-ink:auto}
-@media (prefers-reduced-motion:reduce){.rw{transition:opacity .2s;transform:none!important}}
+@media (prefers-reduced-motion:reduce){.rw{transition:opacity .2s}.rw.on{transition-delay:0s}}
 /* size so the widest line ("Shap shap.") always fits on one line */
 .hero h1.rot-h1{font-size:min(6.8vw,90px)}
 @media (max-width:900px){.hero h1.rot-h1{font-size:min(calc((100vw - 56px) / 7.2),104px)}}
