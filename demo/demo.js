@@ -378,6 +378,18 @@
     document.querySelector(".bar i").style.transform = "scaleX(" + p.toFixed(4) + ")";
   }
 
+  /* ---------- intro headline: rotate train, gym, shop every 2 seconds ---------- */
+  document.querySelectorAll("[data-rotate]").forEach(function (box) {
+    var words = [].slice.call(box.children), i = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      var cur = words[i]; i = (i + 1) % words.length; var next = words[i];
+      cur.classList.remove("on"); cur.classList.add("out");
+      next.classList.remove("out"); next.classList.add("on");
+      setTimeout(function () { cur.classList.remove("out"); }, 600);
+    }, 2000);
+  });
+
   /* ---------- go ---------- */
   build(); cache(); resize();
   var ticking = false;
