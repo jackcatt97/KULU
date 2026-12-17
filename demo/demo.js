@@ -387,7 +387,7 @@
       cur.classList.remove("on"); cur.classList.add("out");
       next.classList.remove("out"); next.classList.add("on");
       // once it has rolled away, send it back underneath without animating
-      setTimeout(function () { cur.classList.add("reset"); cur.classList.remove("out"); void cur.offsetWidth; cur.classList.remove("reset"); }, 950);
+      setTimeout(function () { cur.classList.add("reset"); cur.classList.remove("out"); void cur.offsetWidth; cur.classList.remove("reset"); }, 600);
     }, 2000);
   });
 
